@@ -10,7 +10,7 @@ This permission allows the script to manage and deploy itself, including setting
 
 ### What it allows the script to do:
 * Setting up triggers for automatic synchronization.
-* Managing script properties and configurations.
+* Managing script properties.
 
 ### Read more about  it:
 1. [Google Apps Script: ScriptApp](https://developers.google.com/apps-script/reference/script/script-app)
@@ -21,8 +21,8 @@ This permission allows the script to manage and deploy itself, including setting
 This permission allows the script to create, edit and delete tasks in Google Tasks.
 
 ### What it allows the script to do:
-* Synchronizing tasks to Google Tasks.
-* Managing task lists.
+* Creating and removing tasks in Google Tasks.
+* Reading task lists.
 
 ### Read more about  it:
 1. [Google Tasks API](https://developers.google.com/tasks/overview)
@@ -48,7 +48,7 @@ This permission allows the script to access and manage all calendars and events 
 ### What it allows the script to do:
 * Reading, updating, and deleting events from your Google Calendar.
 * Creating new events in your Google Calendar.
-* Creating, editing, deleting calendars.
+* Reading and creating calendars.
 
 ### Read more about  it:
 1. [Google Calendar API](https://developers.google.com/calendar/api/guides/overview)
