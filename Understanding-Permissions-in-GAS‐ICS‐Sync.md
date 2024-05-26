@@ -1,9 +1,9 @@
 # Overview
 
-The GAS-ICS-Sync project requires specific permissions to function correctly. This document explains why these permissions are requested, what they are used for, and how they may be restricted manually if necessary.
+The GAS-ICS-Sync project requires specific permissions to function correctly. This document explains why these permissions are requested, what they are used for, and how they may be restricted manually.
 
 # Requested Permissions and Their Uses
-## 1. https://www.googleapis.com/auth/script.scriptapp
+## 1. googleapis.com/auth/script.scriptapp
 
 Why is this requested?
 This permission allows the script to manage and deploy itself, including setting up triggers and running automatically.
@@ -13,11 +13,10 @@ What it allows the script to do:
 * Managing script properties and configurations.
 * Ensuring the script runs at scheduled intervals without manual intervention.
 
-Relevant Documentation:
-1. Google Apps Script: ScriptApp
-2. Managing Triggers
+Read more about  it:
+1. [Google Apps Script: ScriptApp](https://developers.google.com/apps-script/reference/script/script-app)
 
-## 2. https://www.googleapis.com/auth/tasks
+## 2. googleapis.com/auth/tasks
 
 Why is this requested?
 This permission allows the script to create, edit, organize, and delete tasks in Google Tasks.
@@ -26,11 +25,11 @@ What it allows the script to do:
 * Synchronizing tasks between Google Tasks and other systems.
 * Managing task lists and updating task statuses.
 
-Relevant Documentation:
-1. Google Tasks API
-2. Tasks API Authorization
+Read more about  it:
+1. [Google Tasks API](https://developers.google.com/tasks/overview)
+2. [Tasks API Authorization Scopes](https://developers.google.com/tasks/auth)
 
-## 3. https://www.googleapis.com/auth/script.send_mail
+## 3. googleapis.com/auth/script.send_mail
 
 Why is this requested?
 This permission enables the script to send emails on behalf of the user.
@@ -39,11 +38,10 @@ What it allows the script to do:
 * Sending notification emails about new updates.
 * Automating email summaries about changes done to your calendar.
 
-Relevant Documentation:
-1. Google Apps Script: MailApp
-2. Sending Emails from a Script
+Read more about  it:
+1. [Google Apps Script: MailApp](https://developers.google.com/apps-script/reference/mail/mail-app)
 
-## 4. https://www.googleapis.com/auth/calendar
+## 4. googleapis.com/auth/calendar
 
 Why is this requested?
 This permission allows the script to access and manage all calendars the user can access using Google Calendar.
@@ -53,11 +51,11 @@ What it allows the script to do:
 * Creating, updating, and deleting events in your Google Calendar.
 * Synchronizing events between your Google Calendar and ICS files.
 
-Relevant Documentation:
-1. Google Calendar API
-2. Calendar API Authorization
+Read more about  it:
+1. [Google Calendar API](https://developers.google.com/calendar/api/guides/overview)
+2. [Calendar API Authorization Scopes](https://developers.google.com/calendar/api/auth)
 
-## 5. https://www.googleapis.com/auth/script.external_request
+## 5. googleapis.com/auth/script.external_request
 
 Why is this requested?
 This permission enables the script to make external HTTP requests.
@@ -67,59 +65,54 @@ What it allows the script to do:
 * Sending synchronization updates to external systems.
 * Accessing other APIs that might be needed for extended functionality.
 
-Relevant Documentation:
-1. Google Apps Script: URL Fetch Service
-2. Authorization for External Services
+Read more about  it:
+1. [Google Apps Script: URL Fetch Service](https://developers.google.com/apps-script/guides/services/external)
 
 # Restricting Permissions Manually
 
-While the requested permissions are necessary for full functionality, you can manually restrict them to enhance security. However, please note that doing so may limit some features of the application.
-Steps to Restrict Permissions
+Google Apps Script automatically detects the necessary OAuth scopes for the code to run based on the APIs and services used in the script. However, you can explicitly define or restrict these scopes if needed.
 
 ## Modify OAuth Scopes in the Script:
 You can edit the OAuth scopes directly in the appsscript.json configuration file of the project.
 
 ```
 {
-  "timeZone": "Etc/GMT",
+  "timeZone": "GMT",
+  "dependencies": {
+    "enabledAdvancedServices": [
+      {
+        "userSymbol": "Tasks",
+        "serviceId": "tasks",
+        "version": "v1"
+      },
+      {
+        "userSymbol": "Calendar",
+        "serviceId": "calendar",
+        "version": "v3"
+      }
+    ]
+  },
   "oauthScopes": [
-    "https://www.googleapis.com/auth/calendar.readonly",
-    "https://www.googleapis.com/auth/script.external_request",
-    "https://www.googleapis.com/auth/tasks.readonly",
-    "https://www.googleapis.com/auth/script.send_mail"
+    "https://www.googleapis.com/auth/script.scriptapp",
+    "https://www.googleapis.com/auth/tasks",
+    "https://www.googleapis.com/auth/script.send_mail",
+    "https://www.googleapis.com/auth/calendar",
+    "https://www.googleapis.com/auth/script.external_request"
   ],
-  "exceptionLogging": "STACKDRIVER"
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8"
 }
 ```
 
-In this example, the permissions have been adjusted to provide read-only access where applicable.
-
-Relevant Documentation:
-Manifest Files
+Read more about it:
+1. [Authorization Scopes - Setting explicit scopes](https://developers.google.com/apps-script/concepts/scopes#setting_explicit_scopes)
 
 ### Review and Approve the New Permissions:
 When you run the script after modifying the scopes, Google will prompt you to review and approve the new set of permissions.
 
-### Use Least Privilege Principle:
-Always choose the minimum necessary permissions for your use case. For example, if you do not intend to sync tasks, it's safe to remove the tasks permission.
-
 ## Potential Impact of Restricting Permissions
 
-### Read-only Calendar Access:
-You will not be able to create, update, or delete events in your Google Calendar.
-Synchronization will be limited to fetching events from Google Calendar without making any changes.
-
-### Limited Task Management:
-Restricting tasks to read-only access will prevent the script from creating or modifying tasks.
-
-### Limited Email Sending:
-Removing the send mail permission will disable email notifications.
-
-### Limited External Requests:
-If external requests are restricted, the script may not fetch ICS files, defeating the whole purpose of the script.
-
-### Script Management Restrictions:
-If script management permissions are restricted, automatic triggers and certain configurations may not be set up correctly.
+Restricting permissions may cause the script to not work properly. Full functionality requires the permissions as originally requested. Adjusting these permissions should be done with caution and an understanding of the potential limitations on the script's capabilities.
 
 # Conclusion
-The permissions requested by GAS-ICS-Sync are essential for its intended functionality, including managing calendar events, tasks, and sending emails, as well as connecting to external services. However, you can manually restrict these permissions to align with your security preferences, understanding that doing so may limit some features. Always review and adjust permissions based on the principle of least privilege to maintain a balance between functionality and security.
+The permissions requested by GAS-ICS-Sync are essential for its intended functionality, including managing calendar events, tasks, and sending emails, as well as connecting to external services. However, you can manually restrict these permissions to align with your security preferences and the specific features you require from the script.
