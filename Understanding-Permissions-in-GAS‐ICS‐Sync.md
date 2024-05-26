@@ -112,6 +112,3 @@ When you run the script after modifying the scopes, Google will prompt you to re
 ## Potential Impact of Restricting Permissions
 
 Restricting permissions may cause the script to not work properly. Full functionality requires the permissions as originally requested. Adjusting these permissions should be done with caution and an understanding of the potential limitations on the script's capabilities.
-
-# Conclusion
-The permissions requested by GAS-ICS-Sync are essential for its intended functionality, including managing calendar events, tasks, and sending emails, as well as connecting to external services. However, you can manually restrict these permissions to align with your security preferences and the specific features you require from the script.
