@@ -80,10 +80,9 @@ To update the script, you have three options:
 6. Create a new Google Apps Script project or use an existing one and link it with Clasp:
    ```bash
    clasp create
-or
-   ```bash
+   or
    clasp clone <SCRIPT_ID>
-7. Create a .claspignore file in the project directory and add Settings.gs to prevent your settings from being overwritten.
+7. Create a `.claspignore` file in the project directory and add Settings.gs to prevent your settings from being overwritten.
 8. Push the local files to Google Apps Script:
    ```bash
    clasp push
